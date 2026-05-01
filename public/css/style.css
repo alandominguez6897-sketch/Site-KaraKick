@@ -1,0 +1,1453 @@
+:root {
+    --bg: #141d2f;
+    --bg-footer: #070b15;
+    --panel: #1b2536;
+    --panel-soft: #3f4d64;
+    --panel-item: #313d50;
+    --line: #4d2d75;
+    --text: #ffffff;
+    --muted: #9ba8ba;
+    --accent-start: #9918ff;
+    --accent-mid: #cb45d7;
+    --accent-end: #f53195;
+    --title-start: #ac72ff;
+    --title-end: #f06cc6;
+    --gold-start: #ffd13f;
+    --gold-end: #ffd7d6;
+    --success: #18e173;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 84px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Bahnschrift, "Trebuchet MS", Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+button,
+input,
+textarea,
+audio {
+    font: inherit;
+}
+
+.HeaderNavigationBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.NavigationContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(1280px, calc(100% - 32px));
+    margin: 0 auto;
+    min-height: 84px;
+    padding: 0 8px;
+}
+
+.HeaderNavigationBar .NavigationContainer {
+    width: 100%;
+    margin: 0;
+    padding: 0 24px;
+    background: rgba(20, 29, 47, 0.82);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+}
+
+.BrandLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.LogoImg {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+}
+
+.LogoText {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    background: linear-gradient(90deg, var(--title-start), var(--title-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.NavigationMenu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.NavigationElementBase {
+    list-style: none;
+}
+
+.NavigationElementBase a {
+    color: #d6dbe4;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.NavigationElementBase a:hover,
+.NavigationElementBase a:focus-visible {
+    color: #ffffff;
+}
+
+/* ── Hamburger button ────────────────────────────────────────────────────── */
+.NavToggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.NavToggleBar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: #ffffff;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.PageMain {
+    flex: 1;
+}
+
+.PageShell,
+.NarrowShell {
+    width: min(1280px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.NarrowShell {
+    width: min(920px, calc(100% - 32px));
+}
+
+.PageTitle {
+    margin: 48px 0 46px;
+    text-align: center;
+    font-size: clamp(3rem, 5vw, 4.1rem);
+    line-height: 1.05;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--title-start), var(--title-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.Panel {
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: var(--panel);
+    padding: 38px 40px;
+}
+
+.Panel + .Panel {
+    margin-top: 40px;
+}
+
+.PanelHeading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 26px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+}
+
+.SectionTitle {
+    margin: 0 0 26px;
+    font-size: clamp(2.1rem, 4vw, 2.8rem);
+    font-weight: 800;
+}
+
+.BodyText,
+.TextPanel p,
+.ProductDescription,
+.SuccessText,
+.HintText,
+.PurchaseMeta,
+.InfoLabel,
+.ItemSubtext,
+.ForgotLink {
+    color: var(--muted);
+}
+
+.BodyText,
+.TextPanel p,
+.ProductDescription,
+.SuccessText {
+    line-height: 1.65;
+}
+
+.IconMark,
+.SmallIcon,
+.SuccessIcon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--title-start);
+}
+
+.IconMark {
+    font-size: 1.7rem;
+}
+
+.SmallIcon {
+    font-size: 1.45rem;
+}
+
+.Button,
+.FullButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background 0.5s ease, background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease, border-color 0.5s ease;
+}
+
+.FullButton {
+    width: 100%;
+}
+
+.ButtonGradient {
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+    color: #ffffff;
+}
+
+.ButtonGradient:hover,
+.ButtonGradient:focus-visible {
+    background: #ffffff;
+    color: var(--title-start);
+}
+
+.ButtonLight {
+    background: #ffffff;
+    color: var(--title-start);
+}
+
+.ButtonLight:hover,
+.ButtonLight:focus-visible {
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+    color: #ffffff;
+}
+
+.ButtonMuted {
+    background: var(--panel-soft);
+    color: #ffffff;
+}
+
+.ButtonMuted:hover,
+.ButtonMuted:focus-visible {
+    background: #ffffff;
+    color: var(--title-start);
+}
+
+.DisabledButton {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.ButtonRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.ButtonRow .Button,
+.ButtonRow .FullButton {
+    flex: 1 1 260px;
+}
+
+.HeroBanner {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 54px 16px 164px;
+    background: linear-gradient(90deg, #9726ff 0%, #bb49f0 48%, #ef4ea4 100%);
+    text-align: center;
+}
+
+.HeroContent {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+.HeroTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.HeroTitle {
+    margin: 34px 0 22px;
+    font-size: clamp(4rem, 8vw, 6.8rem);
+    line-height: 1.02;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.HeroTitleAccent {
+    display: block;
+    background: linear-gradient(90deg, var(--gold-start), var(--gold-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.HeroLead {
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.35;
+}
+
+.HeroButtonRow {
+    margin-top: 56px;
+    display: flex;
+    justify-content: center;
+}
+
+.HeroButton {
+    min-width: 330px;
+    gap: 14px;
+    color: var(--title-start);
+    box-shadow: 0 14px 40px rgba(19, 11, 36, 0.2);
+}
+
+.PageSection {
+    margin-top: 72px;
+}
+
+.MediaGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 40px;
+}
+
+.MediaCard {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--panel);
+    padding: 36px 36px 28px;
+    transition: transform 1s ease, box-shadow 1s ease, border-color 1s ease;
+}
+
+.MediaCard:hover,
+.MediaCard:focus-visible {
+    transform: scale(1.025);
+    border-color: #a95cff;
+    box-shadow:
+        0 0 0 1px rgba(169, 92, 255, 0.35),
+        0 0 18px rgba(169, 92, 255, 0.32),
+        0 0 42px rgba(169, 92, 255, 0.2);
+}
+
+.MediaVisual {
+    display: grid;
+    place-items: center;
+    min-height: 320px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #3c2660 0%, #4b214c 100%);
+}
+
+.MediaVisualLarge {
+    min-height: 470px;
+}
+
+.MediaVisualIcon {
+    color: #bf78ff;
+    font-size: 4.8rem;
+    font-weight: 700;
+}
+
+.MediaTitle {
+    margin: 28px 0 0;
+    text-align: center;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.CenterAction {
+    display: flex;
+    justify-content: center;
+    margin-top: 46px;
+}
+
+.FilterBar {
+    margin: -4px 0 46px;
+}
+
+.FiltersContainer {
+    margin: -18px 0 40px;
+    padding: 24px 28px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--panel);
+}
+
+.FiltersTitle {
+    margin: 0 0 18px;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.FiltersList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.FilterChip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel-item);
+    color: var(--text);
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+.FilterChip:hover,
+.FilterChip:focus-visible {
+    background: #435064;
+    border-color: #a95cff;
+}
+
+.PurchasePanel {
+    margin-bottom: 40px;
+}
+
+.PurchaseCard,
+.ListRow,
+.CartRow {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-radius: 18px;
+    background: var(--panel-item);
+}
+
+.PurchaseCard {
+    padding: 22px;
+    margin-bottom: 28px;
+}
+
+.PurchaseLink {
+    display: block;
+    border-radius: 18px;
+}
+
+.PurchaseLink .PurchaseCard {
+    transition: background-color 0.75s ease;
+}
+
+.PurchaseLink:hover .PurchaseCard,
+.PurchaseLink:focus-visible .PurchaseCard {
+    background: #435064;
+}
+
+.PurchaseThumb {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    min-width: 92px;
+    height: 86px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #43246f 0%, #55244e 100%);
+}
+
+.PurchaseThumb .MediaVisualIcon {
+    font-size: 3.1rem;
+}
+
+.PurchaseText {
+    display: grid;
+    gap: 8px;
+}
+
+.PurchaseTitle,
+.ItemTitle,
+.InfoValue {
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.PurchaseMeta,
+.ItemSubtext,
+.InfoLabel,
+.HintText,
+.ForgotLink {
+    font-size: 0.98rem;
+}
+
+.ShortcutGrid,
+.LegalGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.ShortcutCard,
+.LegalCard {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    min-height: 132px;
+    padding: 30px 20px;
+    border-radius: 14px;
+    background: #ffffff;
+    color: var(--title-start);
+    text-align: center;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.ShortcutGrid .ShortcutCard:hover,
+.ShortcutGrid .ShortcutCard:focus-visible {
+    background: #d4d8e0;
+}
+
+.ShortcutCard span:last-child,
+.LegalCard span:last-child {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.TextPanel p {
+    margin: 0 0 28px;
+    font-size: 1.25rem;
+}
+
+.TextPanel p:last-child {
+    margin-bottom: 0;
+}
+
+.TextHighlight {
+    color: var(--title-start);
+    font-weight: 700;
+}
+
+.BackButtonRow {
+    margin-top: 28px;
+}
+
+.AuthWrap {
+    width: min(560px, calc(100% - 32px));
+    margin: 54px auto 0;
+}
+
+.AuthCard,
+.SuccessPanel {
+    padding: 36px 44px 44px;
+}
+
+.AuthTitle {
+    margin: 8px 0 34px;
+    text-align: center;
+    font-size: clamp(2.7rem, 4.8vw, 3.8rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--title-start), var(--title-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.AuthError {
+    margin: -18px 0 20px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(220, 53, 69, 0.15);
+    border: 1px solid rgba(220, 53, 69, 0.4);
+    color: #ff6b6b;
+    font-size: 0.9rem;
+    text-align: center;
+}
+.RequiredStar {
+    color: #ff6b6b;
+}
+.PasswordField { width: 100%; }
+.PasswordWrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.PasswordWrap input { flex: 1; }
+.EyeBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0 4px;
+    opacity: 0.7;
+}
+.EyeBtn:hover { opacity: 1; }
+.PasswordInfoWrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.AudioNote {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    margin-top: 4px;
+    text-align: center;
+}
+
+.FieldStack,
+.InfoStack {
+    display: grid;
+    gap: 26px;
+}
+
+.FieldStack label,
+.ContactField label,
+.PaymentField label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.FieldStack input,
+.ContactField textarea,
+.PaymentField input {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid #7140b0;
+    border-radius: 12px;
+    padding: 0 18px;
+    background: #44506a;
+    color: #ffffff;
+}
+
+.ContactField textarea {
+    min-height: 260px;
+    padding-top: 18px;
+    resize: none;
+}
+
+.FieldActions {
+    display: grid;
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.InfoPanel {
+    width: min(920px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.InfoItem {
+    display: grid;
+    gap: 14px;
+}
+
+.InfoLabel {
+    font-weight: 700;
+}
+
+.InfoActions {
+    width: min(920px, calc(100% - 32px));
+    margin: 28px auto 0;
+}
+
+.CartPanel .SectionTitle,
+.ProductPanel .SectionTitle,
+.PaymentPanel .SectionTitle {
+    margin-bottom: 30px;
+}
+
+.ProductOptionsStart {
+    margin-top: 12px;
+}
+
+.CartRows {
+    display: grid;
+    gap: 24px;
+}
+
+.CartRow {
+    justify-content: space-between;
+    padding: 28px 24px;
+}
+
+.CartProductLink {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: -10px 0;
+    padding: 10px 14px;
+    border-radius: 14px;
+    transition: background-color 0.75s ease;
+}
+
+.CartProductLink:hover,
+.CartProductLink:focus-visible {
+    background: #435064;
+}
+
+.CartMeta {
+    display: grid;
+    gap: 10px;
+}
+
+.CartSide {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.CartPrice,
+.TotalPrice {
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.DeleteIcon {
+    color: #ff5a66;
+    font-size: 1.8rem;
+    transition: color 0.75s ease;
+}
+
+.DeleteButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.DeleteButton:hover .DeleteIcon,
+.DeleteButton:focus-visible .DeleteIcon {
+    color: #ffe7ea;
+}
+
+.SummaryHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.SummaryHeader .SectionTitle {
+    margin: 0;
+}
+
+.PaymentWrap {
+    width: min(920px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.PaymentGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 22px;
+}
+
+.PaymentFieldFull {
+    grid-column: 1 / -1;
+}
+
+.ProductAudio {
+    width: 100%;
+    margin-top: 34px;
+}
+
+.ProductDescription,
+.OptionLabel {
+    font-size: 1.2rem;
+}
+
+.OptionLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 700;
+}
+
+.OptionLabel input {
+    width: 30px;
+    height: 30px;
+}
+
+.PriceActionRow {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.PriceActionRow .ButtonGradient {
+    flex: 1 1 auto;
+}
+
+.PriceActionRow .ButtonLight {
+    min-width: 170px;
+}
+
+.ProductSimilar {
+    margin-top: 48px;
+}
+
+.SuccessPanel {
+    width: min(620px, calc(100% - 32px));
+    margin: 54px auto 0;
+    text-align: center;
+}
+
+.SuccessIcon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 26px;
+    font-size: 5.5rem;
+    color: var(--success);
+}
+
+.SuccessTitle {
+    margin: 0;
+    font-size: clamp(2.4rem, 4vw, 3.3rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--title-start), var(--title-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.SuccessText {
+    margin: 22px auto 34px;
+    width: min(420px, 100%);
+    font-size: 1.15rem;
+}
+
+.SiteFooter {
+    margin-top: 72px;
+    background: var(--bg-footer);
+    border-top: 1px solid var(--line);
+}
+
+.FooterBar {
+    width: min(1280px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.FooterNavigation {
+    display: flex;
+    justify-content: center;
+    gap: 64px;
+    padding: 24px 0;
+}
+
+.NavigationElementFooter a {
+    color: #c8ceda;
+    font-size: 0.95rem;
+}
+
+.FooterSocials {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding-bottom: 22px;
+}
+
+.SocialLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    color: #9ba8ba;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.SocialLink:hover,
+.SocialLink:focus-visible {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.SocialIcon {
+    width: 22px;
+    height: 22px;
+}
+
+@media (max-width: 960px) {
+    .MediaGrid,
+    .ShortcutGrid,
+    .LegalGrid,
+    .PaymentGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .PriceActionRow,
+    .SummaryHeader,
+    .CartRow,
+    .CartSide {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        padding-top: 84px;
+    }
+
+    /* Affiche le bouton hamburger */
+    .NavToggle {
+        display: flex;
+    }
+
+    /* Masque le menu par défaut, le positionne en dropdown */
+    .NavigationMenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 24px 16px;
+        background: rgba(14, 20, 35, 0.97);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--line);
+    }
+
+    /* Révèle le menu quand ouvert */
+    .HeaderNavigationBar.is-open .NavigationMenu {
+        display: flex;
+    }
+
+    /* Animation des barres → croix */
+    .HeaderNavigationBar.is-open .NavToggleBar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+    .HeaderNavigationBar.is-open .NavToggleBar:nth-child(2) {
+        opacity: 0;
+    }
+    .HeaderNavigationBar.is-open .NavToggleBar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Liens pleine largeur avec séparateur */
+    .NavigationElementBase {
+        width: 100%;
+    }
+    .NavigationElementBase a {
+        display: block;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(77, 45, 117, 0.35);
+    }
+    .NavigationElementBase:last-child a {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .PageShell,
+    .NarrowShell,
+    .InfoPanel,
+    .InfoActions,
+    .PaymentWrap,
+    .AuthWrap,
+    .SuccessPanel {
+        width: calc(100% - 24px);
+    }
+
+    .Panel,
+    .AuthCard,
+    .SuccessPanel {
+        padding: 28px 22px;
+    }
+
+    .HeroBanner {
+        padding-top: 40px;
+        padding-bottom: 128px;
+    }
+
+    .HeroButton {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .FooterNavigation {
+        gap: 26px;
+    }
+}
+
+.ProductArtwork,
+.DetailArtwork {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px;
+    min-height: 290px;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.ProductArtwork::before,
+.DetailArtwork::before {
+    content: "";
+    position: absolute;
+    inset: 22px 22px auto auto;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    filter: blur(2px);
+}
+
+.ProductArtwork--fuel,
+.DetailArtwork--fuel {
+    background: linear-gradient(160deg, #2a1836 0%, #5f1f73 45%, #ff7fc9 100%);
+}
+
+.ProductArtwork--chandelier,
+.DetailArtwork--chandelier {
+    background: linear-gradient(160deg, #1c1a49 0%, #3849c8 42%, #8fd4ff 100%);
+}
+
+.ProductArtwork--majesty,
+.DetailArtwork--majesty {
+    background: linear-gradient(160deg, #2b0f24 0%, #782357 42%, #ff95c3 100%);
+}
+
+.ProductArtwork--shape,
+.DetailArtwork--shape {
+    background: linear-gradient(160deg, #16332d 0%, #1c8073 45%, #87f5c0 100%);
+}
+
+.ProductArtwork--guts,
+.DetailArtwork--guts {
+    background: linear-gradient(160deg, #2a1e14 0%, #8e4a1f 44%, #ffd15c 100%);
+}
+
+.ProductTag,
+.Chip,
+.SmallLabel {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 0.88rem;
+}
+
+.ProductArtworkTitle,
+.DetailArtworkTitle {
+    position: relative;
+    z-index: 1;
+}
+
+.ProductArtworkTitle strong,
+.DetailArtworkTitle strong {
+    display: block;
+    font-size: 1.8rem;
+}
+
+.ProductArtworkTitle span,
+.DetailArtworkTitle span {
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.ProductBody {
+    padding: 22px;
+}
+
+.ProductBody h3,
+.ShortcutCard h3,
+.LegalCard h3 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+}
+
+.ProductBody p,
+.ShortcutCard p,
+.LegalCard p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.CardFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.PricePill,
+.PriceTag {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.PriceTag {
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #16051d;
+    font-size: 1.15rem;
+}
+
+.InlineLink {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.FeatureCard,
+.ShortcutCard,
+.LegalCard,
+.SidebarCard,
+.PurchaseCallout {
+    padding: 24px;
+}
+
+.FeatureValue {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.TwoColumn,
+.DetailLayout {
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    gap: 24px;
+}
+
+.DetailLayout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: stretch;
+}
+
+.SidebarCard h3,
+.DetailContent h2,
+.Panel h2,
+.FormCard h2,
+.SuccessCard h2 {
+    margin-top: 0;
+}
+
+.SidebarList,
+.CheckList,
+.StackList {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.SidebarList li,
+.CheckList li,
+.StackList li {
+    list-style: none;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.CheckList li {
+    color: var(--text);
+}
+
+.CardsGrid {
+    align-content: start;
+}
+
+.CartList {
+    display: grid;
+    gap: 18px;
+}
+
+.CartItem {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+}
+
+.CartMedia {
+    width: 104px;
+    min-width: 104px;
+    height: 104px;
+    min-height: 104px;
+    padding: 0;
+    border-radius: 24px;
+}
+
+.CartMeta {
+    flex: 1;
+}
+
+.ItemTitle {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+}
+
+.ItemOption {
+    margin: 0;
+    color: var(--muted);
+}
+
+.TotalBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 22px;
+    padding: 22px 24px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.TotalAmount {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.FormGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.Field,
+.FieldFull {
+    display: grid;
+    gap: 10px;
+}
+
+.FieldFull {
+    grid-column: 1 / -1;
+}
+
+.Field label {
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.Field input,
+.Field textarea {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+}
+
+.Field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.InfoProse p,
+.DetailContent p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.LegalGrid,
+.DataGrid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.DataCard {
+    padding: 22px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+}
+
+.DataCard h3,
+.DataCard p {
+    margin: 0;
+}
+
+.DataCard h3 {
+    margin-bottom: 10px;
+}
+
+.SuccessCard {
+    text-align: center;
+}
+
+.SuccessCard .PageHeaderText {
+    max-width: 640px;
+    margin: 16px auto 0;
+}
+
+.DetailContent {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.PriceRow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+}
+
+.OptionBlock {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+}
+
+.OptionBlock h3 {
+    margin: 0 0 10px;
+}
+
+.PurchaseCallout {
+    background:
+        linear-gradient(135deg, rgba(194, 122, 255, 0.16), rgba(135, 245, 192, 0.08)),
+        var(--panel);
+}
+
+.CenterRow {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.BackLink {
+    display: inline-flex;
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+@media (max-width: 960px) {
+    body {
+        padding-top: 136px;
+    }
+
+    .NavigationContainer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .NavigationMenu,
+    .FooterNavigation {
+        justify-content: flex-start;
+    }
+
+    .HomeHero,
+    .TwoColumn,
+    .DetailLayout,
+    .FormGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding-top: 156px;
+    }
+
+    .Section {
+        width: min(100%, calc(100% - 24px));
+    }
+
+    .NavigationElementBase a,
+    .PrimaryButton,
+    .SecondaryButton,
+    .GhostButton {
+        width: 100%;
+    }
+
+    .CartItem {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
